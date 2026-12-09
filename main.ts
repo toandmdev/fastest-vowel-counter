@@ -1,7 +1,9 @@
 // Vowel Counter Sprint entry.
 // Reads /input/<id>.in, writes "<ASCII vowels>\n<lines with no vowel>\n" to /output/<id>.out.
 // Lines end at LF; a final LF starts no new line; CR is an ordinary byte.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+// CommonJS on purpose: the score is net CPU time, and starting the ESM loader costs
+// more than the scan itself on small inputs.
+const { readdirSync, readFileSync, writeFileSync } = require('node:fs');
 
 const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
